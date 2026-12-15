@@ -1,24 +1,18 @@
-from pydantic import BaseModel
-from typing import Optional
+from datetime import datetime
+from pydantic import BaseModel, HttpUrl
 
 
-class ItemCreate(BaseModel):
-    title: str
-    description: Optional[str] = None
-    completed: bool = False
+class ShortenRequest(BaseModel):
+    url: HttpUrl
 
 
-class ItemUpdate(BaseModel):
-    title: Optional[str] = None
-    description: Optional[str] = None
-    completed: Optional[bool] = None
+class ShortenResponse(BaseModel):
+    short_id: str
+    short_url: str
+    full_url: str
 
 
-class ItemOut(BaseModel):
-    id: int
-    title: str
-    description: Optional[str] = None
-    completed: bool
-
-    class Config:
-        from_attributes = True
+class StatsResponse(BaseModel):
+    short_id: str
+    full_url: str
+    created_at: datetime
